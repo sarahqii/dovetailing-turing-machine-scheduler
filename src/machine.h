@@ -61,6 +61,9 @@ typedef enum {
     TASK_CANCELLED       /* answer no longer needed by its construction */
 } TaskStatus;
 
+/* Name of a status for printing, e.g. "ACCEPT". */
+const char* status_name(TaskStatus s);
+
 /* Upper bound on tape cells per task, so a runaway machine cannot eat memory. */
 #define TAPE_CAP (1 << 20)
 

@@ -15,6 +15,17 @@ int sym_index(char c) {
     }
 }
 
+const char* status_name(TaskStatus s) {
+    switch (s) {
+        case TASK_RUNNING:       return "RUNNING";
+        case TASK_ACCEPT:        return "ACCEPT";
+        case TASK_REJECT:        return "REJECT";
+        case TASK_LIMIT_REACHED: return "LIMIT_REACHED";
+        case TASK_CANCELLED:     return "CANCELLED";
+        default:                 return "UNKNOWN";
+    }
+}
+
 void machine_destroy(Machine* m) {
     free(m->rules);
     m->rules = NULL;
